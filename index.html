@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Galaxy S24 Ultra | 3D Experience</title>
+    <meta name="description" content="Discover the Samsung Galaxy S24 Ultra. Titanium strength, Galaxy AI, and a revolutionary 200MP camera system.">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Style Layer -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries (Three.js & GSAP) -->
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="galaxy-theme">
+    <!-- Premium Loading Screen -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="galaxy-logo">GALAXY</div>
+            <div class="load-bar">
+                <div class="load-fill"></div>
+            </div>
+            <p class="load-status">Galaxy AI is loading...</p>
+        </div>
+    </div>
+
+    <!-- 3D Scene Layer -->
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <!-- App Ecosystem Overlay -->
+    <div id="app-screen" class="app-screen-overlay">
+        <div class="screen-content">
+            <!-- S24 App Grid -->
+            <div id="s24-apps" class="app-grid active">
+                <div class="app-icon" title="Phone">📞</div>
+                <div class="app-icon" title="Messages">💬</div>
+                <div class="app-icon" title="Camera">📷</div>
+                <div class="app-icon" title="Gallery">🖼️</div>
+                <div class="app-icon" title="Settings">⚙️</div>
+                <div class="app-icon" title="Galaxy AI">✨</div>
+            </div>
+            <!-- S25 App Grid -->
+            <div id="s25-apps" class="app-grid hidden">
+                <div class="app-icon ai" title="HyperSearch">🔍</div>
+                <div class="app-icon ai" title="Quantum Translator">🛰️</div>
+                <div class="app-icon ai" title="Deep Lens">🧿</div>
+                <div class="app-icon ai" title="Smart Home AI">🏠</div>
+                <div class="app-icon ai" title="Health Core">❤️</div>
+                <div class="app-icon ai" title="AI Studio">🎨</div>
+            </div>
+            <!-- S26 App Grid -->
+            <div id="s26-apps" class="app-grid hidden">
+                <div class="app-icon holo" title="Neural Matrix">🧠</div>
+                <div class="app-icon holo" title="Holo Link">🌀</div>
+                <div class="app-icon holo" title="Meta Portal">⛩️</div>
+                <div class="app-icon holo" title="Zero Gravity">☁️</div>
+                <div class="app-icon holo" title="Star Maps">🌌</div>
+                <div class="app-icon holo" title="Quantum Key">🔑</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interface Layer -->
+    <header id="main-header">
+        <nav class="glass-nav">
+            <div class="logo-area">
+                <span class="brand">Samsung</span>
+                <span class="product" id="active-model-name">Galaxy S24 Ultra</span>
+            </div>
+            
+            <!-- Generation Switcher -->
+            <div class="gen-switcher">
+                <button class="gen-btn active" data-gen="s24">S24</button>
+                <button class="gen-btn" data-gen="s25">S25</button>
+                <button class="gen-btn" data-gen="s26">S26</button>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#hero">Overview</a></li>
+                <li><a href="#galaxy-ai">Galaxy AI</a></li>
+                <li><a href="#camera">Pro-Camera</a></li>
+                <li><a href="#gallery">Colors</a></li>
+                <li><a href="#specs">Specs</a></li>
+                <li><a href="#contact" class="btn-cta">Order Now</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content-scroller">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-wrap active">
+            <div class="hero-inner">
+                <div class="text-block">
+                    <h2 class="badge">Innovation Reloaded</h2>
+                    <h1 class="main-title">Epic, Just Like That.</h1>
+                    <p class="description">
+                        Titanium strength meets Galaxy AI. A new era of mobile intelligence, 
+                        where every interaction feels seamless, powerful, and uniquely yours.
+                    </p>
+                    <div class="hero-btns">
+                        <button class="btn-glow">Explore Features</button>
+                        <a href="#video" class="btn-ghost">Watch Launch Video</a>
+                    </div>
+                </div>
+                <div class="visual-hint">
+                    <div class="scroll-ind"></div>
+                    <span>Scroll to experience</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galaxy AI Reveal Section -->
+        <section id="galaxy-ai" class="info-section">
+            <div class="content-left">
+                <h2 class="section-tag">Galaxy AI</h2>
+                <h3 class="title-xl">Intelligence that evolves with you.</h3>
+                <div class="feature-rows">
+                    <div class="feature-item">
+                        <div class="icon">🔍</div>
+                        <div class="details">
+                            <h4>Circle to Search</h4>
+                            <p>A new way to search is here. Circle an object to get Google Search results.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🌍</div>
+                        <div class="details">
+                            <h4>Live Translate</h4>
+                            <p>Break language barriers with real-time interpretation during your calls.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">✍️</div>
+                        <div class="details">
+                            <h4>Transcript Assist</h4>
+                            <p>Record your voice, and AI will transcribe and summarize it for you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="content-right ai-visual">
+                <div class="ai-orb"></div>
+            </div>
+        </section>
+
+        <!-- Camera Evolution Section -->
+        <section id="camera" class="camera-detail">
+            <div class="container-fluid">
+                <div class="cam-stats">
+                    <div class="stat-box">
+                        <span class="num">200<small>MP</small></span>
+                        <span class="label">Main Sensor</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="num">100<small>X</small></span>
+                        <span class="label">Space Zoom</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="num">50<small>MP</small></span>
+                        <span class="label">Optical Zoom</span>
+                    </div>
+                </div>
+                <div class="cam-description">
+                    <h2>Industry leading 200MP camera system.</h2>
+                    <p>
+                        Capture stunning detail with the most powerful camera ever seen in a Galaxy. 
+                        With ProVisual Engine, AI enhances night photography like never before.
+                    </p>
+                </div>
+                <!-- Interactive Camera Lens visualization -->
+                <div class="lens-visual">
+                    <div class="lens-container">
+                        <div class="lens outer"></div>
+                        <div class="lens middle"></div>
+                        <div class="lens inner"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- S25 Section (Upcoming) -->
+        <section id="s25-reveal" class="future-section hidden">
+            <div class="future-inner">
+                <h2 class="gen-label">Galaxy S25 Ultra</h2>
+                <h3 class="gradient-text">The Horizon of Design.</h3>
+                <p>Featuring an even thinner Grade 5 Titanium frame and the all-new Snapdragon 8 Gen 4. A seamless blend of aesthetics and raw power.</p>
+                <div class="future-spec-chips">
+                    <span>1.5mm Bezels</span>
+                    <span>Mystic Azure</span>
+                    <span>UFS 5.0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- S26 Section (Future Concept) -->
+        <section id="s26-reveal" class="future-section hidden">
+            <div class="future-inner">
+                <h2 class="gen-label">Galaxy S26 Ultra</h2>
+                <h3 class="gradient-text">Beyond Reality.</h3>
+                <p>Welcome to the Era of Zero-Ports. Fully seamless glass integration with Under-Display ProVisual system. Powered by Apple-rivaling Neural Matrix.</p>
+                <div class="future-spec-chips">
+                    <span>Zero-Port Design</span>
+                    <span>Prism Chrome</span>
+                    <span>Holographic Link</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Material & Finish (Titanium) -->
+        <section class="material-showcase">
+            <div class="metal-text">
+                <h2>Forged in Titanium.</h2>
+                <p>Grade 2 Titanium provides a balance of incredible strength and lightweight durability.</p>
+            </div>
+            <div class="metal-texture"></div>
+        </section>
+
+        <!-- Colors & Gallery -->
+        <section id="gallery" class="gallery-grid">
+            <div class="intro">
+                <h2>Nature-inspired finishes.</h2>
+                <p>Pick the Titanium version that defines your persona.</p>
+            </div>
+            <div class="grid-layout">
+                <div class="grid-item" data-color="violet">
+                    <div class="color-disc violet"></div>
+                    <h3>Titanium Violet</h3>
+                </div>
+                <div class="grid-item" data-color="gray">
+                    <div class="color-disc gray"></div>
+                    <h3>Titanium Gray</h3>
+                </div>
+                <div class="grid-item" data-color="black">
+                    <div class="color-disc black"></div>
+                    <h3>Titanium Black</h3>
+                </div>
+                <div class="grid-item" data-color="yellow">
+                    <div class="color-disc yellow"></div>
+                    <h3>Titanium Yellow</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance / Tech Specs -->
+        <section id="specs" class="specs-table">
+            <div class="specs-header">
+                <h2>Technical Mastery</h2>
+            </div>
+            <div class="specs-body">
+                <div class="spec-row">
+                    <span class="key">Processor</span>
+                    <span class="val">Snapdragon® 8 Gen 3 for Galaxy</span>
+                </div>
+                <div class="spec-row">
+                    <span class="key">Display</span>
+                    <span class="val">6.8" QHD+ Dynamic AMOLED 2X (1-120Hz)</span>
+                </div>
+                <div class="spec-row">
+                    <span class="key">NPU</span>
+                    <span class="val">Custom AI Engine (41% Faster)</span>
+                </div>
+                <div class="spec-row">
+                    <span class="key">Battery</span>
+                    <span class="val">5000mAh with Super Fast Charging 2.0</span>
+                </div>
+                <div class="spec-row">
+                    <span class="key">Storage</span>
+                    <span class="val">Up to 1TB UFS 4.0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive FAQ -->
+        <section class="faq-wrap">
+            <div class="faq-inner">
+                <h2>You ask, we answer.</h2>
+                <div class="faq-list">
+                    <div class="faq-q" data-open="false">
+                        <div class="q-head">
+                            <span>What is Galaxy AI?</span>
+                            <div class="plus-icon">+</div>
+                        </div>
+                        <div class="q-body">
+                            <p>Galaxy AI is our suite of intelligent features powered by both on-device and cloud AI, designed to make your daily tasks effortless.</p>
+                        </div>
+                    </div>
+                    <div class="faq-q" data-open="false">
+                        <div class="q-head">
+                            <span>Does it include an S Pen?</span>
+                            <div class="plus-icon">+</div>
+                        </div>
+                        <div class="q-body">
+                            <p>Absolutely. The S24 Ultra comes with a built-in S Pen for seamless note-taking, sketching, and remote control.</p>
+                        </div>
+                    </div>
+                    <div class="faq-q" data-open="false">
+                        <div class="q-head">
+                            <span>Is the screen scratch resistant?</span>
+                            <div class="plus-icon">+</div>
+                        </div>
+                        <div class="q-body">
+                            <p>Yes, it features the all-new Corning® Gorilla® Armor, reducing reflections and enhancing durability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Subscription -->
+        <section id="contact" class="pre-order-form">
+            <div class="card-bg">
+                <div class="form-header">
+                    <h2>Own the future.</h2>
+                    <p>Join the elite Galaxy user base. Get notified for the latest offers.</p>
+                </div>
+                <form id="order-form">
+                    <div class="input-group">
+                        <input type="text" id="cust-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="cust-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <select id="cust-interest">
+                            <option value="s24u">Galaxy S24 Ultra</option>
+                            <option value="s24p">Galaxy S24+</option>
+                            <option value="s24">Galaxy S24</option>
+                        </select>
+                    </div>
+                    <div class="check-group">
+                        <input type="checkbox" id="consent">
+                        <label for="consent">I agree to receive marketing communications.</label>
+                    </div>
+                    <button type="submit" class="btn-submit">Subscribe Now</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Detailed Footer -->
+    <footer id="main-footer">
+        <div class="footer-top">
+            <div class="footer-col brand-col">
+                <div class="f-logo">GALAXY</div>
+                <p>Breaking boundaries of what's possible in a smartphone. Built with precision, powered by AI.</p>
+            </div>
+            <div class="footer-col links-col">
+                <h4>Smartphones</h4>
+                <ul>
+                    <li><a href="#">Galaxy S Series</a></li>
+                    <li><a href="#">Galaxy Z Fold</a></li>
+                    <li><a href="#">Galaxy Z Flip</a></li>
+                    <li><a href="#">Galaxy A Series</a></li>
+                </ul>
+            </div>
+            <div class="footer-col links-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Repair Services</a></li>
+                    <li><a href="#">Product Support</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-col social-col">
+                <h4>Follow Galaxy</h4>
+                <div class="social-links">
+                    <a href="#" class="soc">IG</a>
+                    <a href="#" class="soc">TW</a>
+                    <a href="#" class="soc">YT</a>
+                    <a href="#" class="soc">FB</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="legal">
+                <span>&copy; 2024 Samsung Electronics. All rights reserved.</span>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <div class="lang-select">
+                <span>English (US)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Layer -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
